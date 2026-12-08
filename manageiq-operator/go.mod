@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/onsi/ginkgo/v2 v2.35.0
-	github.com/onsi/gomega v1.44.0
+	github.com/onsi/gomega v1.45.0
 	github.com/openshift/api v0.0.0-20261206212039-a6f83cd54109
 	github.com/operator-framework/api v0.47.1
 	k8s.io/api v0.37.3
