@@ -25,8 +25,6 @@ RUN sed -i 's/^#\(ClientAliveInterval\).*$/\1 420/g' /etc/ssh/sshd_config && \
     sed -i 's/^\(PasswordAuthentication\).*$/\1 no/g' /etc/ssh/sshd_config && \
     sed -i 's/^\(X11Forwarding\).*$/\1 no/g' /etc/ssh/sshd_config && \
     usermod -L root && \
-    cat >> /etc/ssh/ssh_config << EOF
-Protocol 2
-StrictHostKeyChecking no
-ServerAliveInterval 420
-EOF
+    echo "Protocol 2" >> /etc/ssh/ssh_config && \
+    echo "StrictHostKeyChecking no" >> /etc/ssh/ssh_config && \
+    echo "ServerAliveInterval 420" >> /etc/ssh/ssh_config
