@@ -15,9 +15,9 @@ EOF
 
 RUN --mount=type=bind,from=quay.io/manageiq/build_tools:v1,source=/tools,target=/usr/local/bin \
     systemctl disable cloud-ds-check && \
-    dnf -y install \
-      google-compute-engine \
-      google-osconfig-agent && \
+    # dnf -y install \
+    #   google-compute-engine \
+    #   google-osconfig-agent && \
     miq_clean_dnf_rpm
 
 RUN sed -i 's/^#\(ClientAliveInterval\).*$/\1 420/g' /etc/ssh/sshd_config && \
